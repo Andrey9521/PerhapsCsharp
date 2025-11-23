@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Fortuna.ViewModels"
+             x:Class="Fortuna.MainPage"
+             BackgroundColor="{DynamicResource PageBackgroundColor}"
+             Title="Передбачення">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, * , Auto, Auto, Auto"
+          BackgroundColor="{DynamicResource PageBackgroundColor}">
+    
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="5"
+                             Margin="0,0,0,20">
+            <Label Text="{Binding UserName, StringFormat='Вітаю {0}!'}"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource PrimaryTextColor}"
+                   HorizontalOptions="Center"/>
+            <Label Text="Дізнайся майбутнє"
+                   FontSize="14"
+                   TextColor="{DynamicResource SecondaryTextColor}"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <Frame Grid.Row="1"
+               BackgroundColor="{DynamicResource FrameBackgroundColor}"
+               BorderColor="{DynamicResource FrameBorderColor}"
+               CornerRadius="15"
+               Padding="30"
+               HasShadow="True"
+               VerticalOptions="Center">
+            <VerticalStackLayout Spacing="20">
+                <Label Text="⭐"
+                       FontSize="60"
+                       HorizontalOptions="Center"/>
+                <Label Text="{Binding CurrentProphecy}"
+                       FontSize="18"
+                       TextColor="{DynamicResource PrimaryTextColor}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Grid.Row="2"
+                Text="🔮Отримати передбачення"
+                Command="{Binding GenerateProphecyCommand}"
+                BackgroundColor="{DynamicResource ButtonBackgroundColor}"
+                TextColor="{DynamicResource ButtonTextColor}"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                Margin="0,20,0,20"
+                HeightRequest="60"/>
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*, *"
+              ColumnSpacing="10">
+            <Button Grid.Column="0"
+                    Text="Історія"
+                    Command="{Binding GoToHistoryCommand}"
+                    BackgroundColor="{DynamicResource ButtonBackgroundColor}"
+                    TextColor="{DynamicResource ButtonTextColor}"
+                    FontSize="14"
+                    CornerRadius="10"
+                    HeightRequest="45"/>
+            <Button Grid.Column="1"
+                    Text="Вийти"
+                    Command="{Binding LogoutCommand}"
+                    BackgroundColor="{DynamicResource ButtonBackgroundColor}"
+                    TextColor="{DynamicResource ButtonTextColor}"
+                    FontSize="14"
+                    CornerRadius="10"
+                    HeightRequest="45"/>
+        </Grid>
+
+        <Button Grid.Row="4"
+                Text="🌗 Змінити тему"
+                Command="{Binding ToggleThemeCommand}"
+                BackgroundColor="{DynamicResource AccentColor}"
+                TextColor="{DynamicResource ButtonTextColor}"
+                FontSize="14"
+                CornerRadius="10"
+                HeightRequest="45"
+                Margin="0,10,0,0"/>
+    </Grid>
+</ContentPage>

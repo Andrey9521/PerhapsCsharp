@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Fortuna.ViewModels"
+             x:Class="Fortuna.Views.RegisterPage"
+             Title="Реєстрація"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ContentPage.BindingContext>
+        <viewmodels:RegisterViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30"
+                             Spacing="20"
+                             VerticalOptions="Center"
+                             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+            <!-- Заголовки -->
+            <Label Text="Створити акаунт"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource PrimaryTextColor}"
+                   HorizontalOptions="Center"/>
+            <Label Text="Приєднуйся до нас"
+                   FontSize="18"
+                   TextColor="{DynamicResource SecondaryTextColor}"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
+
+            <!-- Поле Ім'я -->
+            <Frame BorderColor="{DynamicResource FrameBorderColor}"
+                   CornerRadius="20"
+                   Padding="0"
+                   BackgroundColor="{DynamicResource FrameBackgroundColor}">
+                <Entry Placeholder="Ім'я"
+                       Text="{Binding Name}"
+                       PlaceholderColor="{DynamicResource SecondaryTextColor}"
+                       TextColor="{DynamicResource PrimaryTextColor}"
+                       HeightRequest="50"
+                       Margin="15,0"/>
+            </Frame>
+
+            <!-- Поле Email -->
+            <Frame BorderColor="{DynamicResource FrameBorderColor}"
+                   CornerRadius="20"
+                   Padding="0"
+                   BackgroundColor="{DynamicResource FrameBackgroundColor}">
+                <Entry Placeholder="Email"
+                       Text="{Binding Email}"
+                       Keyboard="Email"
+                       PlaceholderColor="{DynamicResource SecondaryTextColor}"
+                       TextColor="{DynamicResource PrimaryTextColor}"
+                       HeightRequest="50"
+                       Margin="15,0"/>
+            </Frame>
+
+            <!-- Поле Пароль -->
+            <Frame BorderColor="{DynamicResource FrameBorderColor}"
+                   CornerRadius="20"
+                   Padding="0"
+                   BackgroundColor="{DynamicResource FrameBackgroundColor}">
+                <Entry Placeholder="Пароль"
+                       Text="{Binding Password}"
+                       IsPassword="True"
+                       PlaceholderColor="{DynamicResource SecondaryTextColor}"
+                       TextColor="{DynamicResource PrimaryTextColor}"
+                       HeightRequest="50"
+                       Margin="15,0"/>
+            </Frame>
+
+            <!-- Поле Підтвердження пароля -->
+            <Frame BorderColor="{DynamicResource FrameBorderColor}"
+                   CornerRadius="20"
+                   Padding="0"
+                   BackgroundColor="{DynamicResource FrameBackgroundColor}">
+                <Entry Placeholder="Підтвердіть пароль"
+                       Text="{Binding ConfirmPassword}"
+                       IsPassword="True"
+                       PlaceholderColor="{DynamicResource SecondaryTextColor}"
+                       TextColor="{DynamicResource PrimaryTextColor}"
+                       HeightRequest="50"
+                       Margin="15,0"/>
+            </Frame>
+
+            <!-- Кнопка реєстрації -->
+            <Button Text="Зареєструватися"
+                    Command="{Binding RegisterCommand}"
+                    BackgroundColor="{DynamicResource ButtonBackgroundColor}"
+                    TextColor="{DynamicResource ButtonTextColor}"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    Margin="0,20,0,0"/>
+
+            <!-- Посилання на логін -->
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="5">
+                <Label Text="Вже маєте акаунт?"
+                       FontSize="14"
+                       TextColor="{DynamicResource SecondaryTextColor}"/>
+                <Label Text="Увійти"
+                       FontSize="14"
+                       TextColor="{DynamicResource AccentColor}"
+                       FontAttributes="Bold"
+                       TextDecorations="Underline">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
